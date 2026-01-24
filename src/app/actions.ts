@@ -3,18 +3,28 @@
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { gearSchema } from "@/lib/schema";
 
 export async function addGear(formData: FormData) {
   const session = await auth();
-  if (!session?.user?.id) {
-    throw new Error("Unauthorized");
+  if (!session?.user?.id) throw new Error("Unauthorized");
+
+  const rawData = {
+    name: formData.get("name"),
+    price: Number(formData.get("price")),
+    category: formData.get("category"),
+  };
+
+  const validated = gearSchema.safeParse(rawData);
+
+  if (!validated.success) {
+    console.error(validated.error.flatten());
+    return { error: "Invalid data" };
   }
 
   await db.gearItem.create({
     data: {
-      name: formData.get("name") as string,
-      price: parseFloat(formData.get("price") as string),
-      category: formData.get("category") as string,
+      ...validated.data,
       userId: session.user.id,
     },
   });
