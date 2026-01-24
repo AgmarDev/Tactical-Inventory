@@ -19,7 +19,7 @@ export async function addGear(formData: FormData) {
 
   if (!validated.success) {
     console.error(validated.error.flatten());
-    return { error: "Invalid data" };
+    return;
   }
 
   await db.gearItem.create({
@@ -31,6 +31,7 @@ export async function addGear(formData: FormData) {
 
   revalidatePath("/");
 }
+
 export async function deleteGear(id: string) {
   const session = await auth();
   if (!session?.user?.id) throw new Error("Unauthorized");

@@ -106,7 +106,6 @@ export default async function Home() {
                 <p className="text-orange-500 font-mono text-xl font-bold">
                   ${item.price}
                 </p>
-
                 <form
                   action={async () => {
                     "use server";
