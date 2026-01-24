@@ -48,7 +48,7 @@ export default async function Home() {
         </div>
 
         <form
-          action={async (formData: FormData) => {
+          action={async (formData) => {
             await addGear(formData);
           }}
           className="flex flex-col gap-4 mb-12 bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-xl"
