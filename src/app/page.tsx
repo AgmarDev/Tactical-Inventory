@@ -17,20 +17,31 @@ export default async function Home() {
     <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
       <div className="max-w-2xl mx-auto">
         <div className="flex justify-between items-center mb-8 border-b border-zinc-800 pb-4">
-          <h1 className="text-3xl font-bold tracking-tighter uppercase">
-            Tactical Inventory
-          </h1>
+          <div className="flex items-center gap-4">
+            {session?.user?.image && (
+              <img
+                src={session.user.image}
+                alt="Operator Avatar"
+                className="w-12 h-12 rounded-full border-2 border-orange-600 object-cover"
+              />
+            )}
+            <div>
+              <h1 className="text-2xl font-black uppercase tracking-tighter italic">
+                Tactical <span className="text-orange-600">Inventory</span>
+              </h1>
+              <p className="text-zinc-500 text-xs font-mono">
+                Operator: {session?.user?.name || "Unknown"}
+              </p>
+            </div>
+          </div>
 
           <form
             action={async () => {
               "use server";
-              await signOut({ redirectTo: "/login" });
+              await signOut();
             }}
           >
-            <button
-              type="submit"
-              className="text-xs bg-zinc-800 px-3 py-1 rounded"
-            >
+            <button className="text-xs bg-zinc-800 hover:bg-red-900/40 px-3 py-1 rounded transition border border-zinc-700">
               LOGOUT
             </button>
           </form>
