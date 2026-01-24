@@ -1,28 +1,25 @@
-# 🛡️ Tactical Inventory (Arsenal Management)
-**Modern Full-stack Web Application built with Next.js 15**
+## 🔗 Live Demo
+🚀 **Проект доступен в лайве:** [tactical-inventory.vercel.app](https://tactical-inventory.vercel.app/)
 
 ---
 
-## 🚀 Overview
-Это высокопроизводительное приложение для управления личным арсеналом, построенное на самом современном стеке. Проект демонстрирует глубокое понимание архитектуры **Server Components**, безопасных мутаций данных через **Server Actions** и надежной аутентификации.
-
-
-
 ## 🛠 Tech Stack
 * **Framework:** Next.js 15 (App Router, Server Actions)
-* **Language:** TypeScript (Strict Mode) — полная типобезопасность на уровне сервера и клиента
+* **Language:** TypeScript (Strict Mode)
 * **Database:** PostgreSQL (Cloud: Neon) & Prisma ORM
-* **Auth:** Auth.js v5 (NextAuth) — защита роутов через Middleware и JWT
+* **Auth:** Auth.js v5 (NextAuth) — защита роутов через Middleware
 * **Validation:** Zod — строгая валидация схем данных
 * **Styling:** Tailwind CSS (Dark Tactical UI)
 
 ## 🔑 Key Features
-* **Secure Authentication:** Реализована авторизация через GitHub с использованием Auth.js. Неавторизованные пользователи автоматически перенаправляются на страницу логина.
-* **Server-Side Data Logic:** Весь код работы с БД (`addGear`, `deleteGear`) выполняется строго на сервере, что исключает утечку ключей доступа и данных в браузер.
-* **No-API Mutations:** Использование Server Actions позволило отказаться от классических API-эндпоинтов, сделав код чище и быстрее.
-* **Instant UI Updates:** Синхронизация состояния базы данных и фронтенда через `revalidatePath` для бесшовного UX.
+* **Full-stack Architecture:** Использование Server Components для минимизации клиентского бандла и Server Actions для работы с базой данных без API-слоя.
+* **Real-time Revalidation:** Автоматическое обновление данных на странице после мутаций с помощью `revalidatePath`.
+* **Middleware Security:** Все приватные страницы защищены на уровне Edge Runtime, неавторизованные пользователи перенаправляются на `/login`.
 
-## 🛡 Security Focus
-* **Zod Validation:** Никакие данные не попадают в PostgreSQL без предварительной проверки на сервере.
-* **Middleware Protection:** Надежная защита приватных страниц на уровне Edge Runtime.
-* **Environment Safety:** Использование защищенных переменных окружения в Vercel для
+## ⚙️ Local Development (Optional)
+Для тех, кто хочет запустить проект локально:
+
+1. **Установка зависимостей:** `npm install`
+2. **Настройка переменных окружения:** Создайте `.env` с ключами `DATABASE_URL`, `AUTH_SECRET`, `AUTH_GITHUB_ID` и `AUTH_GITHUB_SECRET`.
+3. **Миграции БД:** `npx prisma migrate dev`
+4. **Запуск:** `npm run dev`
