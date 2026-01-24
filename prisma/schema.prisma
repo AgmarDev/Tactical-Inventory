@@ -9,3 +9,15 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+
+model GearItem {
+  id          String   @id @default(cuid())
+  name        String   // "SIG Sauer Spear MCX"
+  description String?  // "300 Liberty specs, 13-inch barrel"
+  price       Float    // 2500.00
+  priority    Int      @default(1) // 1 - High, 3 - Low
+  status      String   @default("WISH") // "WISH", "SAVING", "OWNED"
+  category    String   // "Firearms", "Gear", "Tech", "Vehicle"
+  createdAt   DateTime @default(now())
+}
