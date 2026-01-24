@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
 import { auth, signOut } from "@/auth";
-import { addGear } from "./actions";
+import { addGear, deleteGear } from "./actions";
 import { redirect } from "next/navigation";
 
 export default async function Home() {
@@ -102,6 +102,14 @@ export default async function Home() {
               <p className="text-orange-500 font-mono text-xl font-bold">
                 ${item.price}
               </p>
+              <button
+                onClick={async () => {
+                  "use server";
+                  await deleteGear(item.id);
+                }}
+              >
+                X
+              </button>
             </div>
           ))}
         </div>

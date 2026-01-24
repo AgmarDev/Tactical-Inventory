@@ -29,3 +29,10 @@ export async function addGear(formData: FormData) {
 
   revalidatePath("/");
 }
+export async function deleteGear(id: string) {
+  await db.gearItem.delete({
+    where: { id },
+  });
+
+  revalidatePath("/");
+}
