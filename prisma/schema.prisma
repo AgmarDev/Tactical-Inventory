@@ -2,8 +2,7 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -51,13 +50,13 @@ model Session {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-// ТВОЯ МОДЕЛЬ ИНВЕНТАРЯ
 model GearItem {
   id          String   @id @default(cuid())
   name        String
   price       Float
   category    String
-  userId      String?   // Кто владелец
+  status      String   @default("WISH") 
+  userId      String? 
   user        User?    @relation(fields: [userId], references: [id])
   createdAt   DateTime @default(now())
 }
