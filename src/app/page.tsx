@@ -21,16 +21,16 @@ export default async function Home() {
             {session?.user?.image && (
               <img
                 src={session.user.image}
-                alt="Operator Avatar"
-                className="w-12 h-12 rounded-full border-2 border-orange-600 object-cover"
+                alt="Operator"
+                className="w-10 h-10 rounded-full border border-orange-600 shadow-[0_0_10px_rgba(234,88,12,0.3)]"
               />
             )}
             <div>
-              <h1 className="text-2xl font-black uppercase tracking-tighter italic">
+              <h1 className="text-xl font-black uppercase italic leading-none">
                 Tactical <span className="text-orange-600">Inventory</span>
               </h1>
-              <p className="text-zinc-500 text-xs font-mono">
-                Operator: {session?.user?.name || "Unknown"}
+              <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-tighter">
+                Status: Active / Operator: {session?.user?.name}
               </p>
             </div>
           </div>
