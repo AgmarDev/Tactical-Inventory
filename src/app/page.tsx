@@ -51,9 +51,7 @@ export default async function Home() {
         </div>
 
         <form
-          action={async (formData) => {
-            await addGear(formData);
-          }}
+          action={addGear}
           className="flex flex-col gap-4 mb-12 bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-xl"
         >
           <input
@@ -104,22 +102,25 @@ export default async function Home() {
                   {item.category}
                 </p>
               </div>
-              <p className="text-orange-500 font-mono text-xl font-bold">
-                ${item.price}
-              </p>
-              <form
-                action={async () => {
-                  "use server";
-                  await deleteGear(item.id);
-                }}
-              >
-                <button
-                  type="submit"
-                  className="text-zinc-500 hover:text-red-500 transition px-2"
+              <div className="flex items-center gap-6">
+                <p className="text-orange-500 font-mono text-xl font-bold">
+                  ${item.price}
+                </p>
+
+                <form
+                  action={async () => {
+                    "use server";
+                    await deleteGear(item.id);
+                  }}
                 >
-                  ✕
-                </button>
-              </form>
+                  <button
+                    type="submit"
+                    className="text-zinc-500 hover:text-red-500 transition px-2 font-bold"
+                  >
+                    ✕
+                  </button>
+                </form>
+              </div>
             </div>
           ))}
         </div>
