@@ -41,7 +41,10 @@ export default async function Home() {
               await signOut();
             }}
           >
-            <button className="text-xs bg-zinc-800 hover:bg-red-900/40 px-3 py-1 rounded transition border border-zinc-700">
+            <button
+              type="submit"
+              className="text-xs bg-zinc-800 hover:bg-red-900/40 px-3 py-1 rounded transition border border-zinc-700"
+            >
               LOGOUT
             </button>
           </form>
@@ -104,14 +107,19 @@ export default async function Home() {
               <p className="text-orange-500 font-mono text-xl font-bold">
                 ${item.price}
               </p>
-              <button
-                onClick={async () => {
+              <form
+                action={async () => {
                   "use server";
                   await deleteGear(item.id);
                 }}
               >
-                X
-              </button>
+                <button
+                  type="submit"
+                  className="text-zinc-500 hover:text-red-500 transition px-2"
+                >
+                  ✕
+                </button>
+              </form>
             </div>
           ))}
         </div>
