@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { auth, signOut } from "@/auth";
 import { addGear, deleteGear } from "./actions";
 import { redirect } from "next/navigation";
+import TotalCount from "@/component/total-count";
 
 export default async function Home() {
   const session = await auth();
@@ -99,6 +100,7 @@ export default async function Home() {
               Your arsenal is empty.
             </p>
           )}
+
           {gear.map((item) => (
             <div
               key={item.id}
