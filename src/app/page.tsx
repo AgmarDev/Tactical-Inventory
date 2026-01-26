@@ -54,34 +54,40 @@ export default async function Home() {
         {/* Main */}
         <form
           action={addGear}
-          className="flex flex-col gap-4 mb-12 bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-xl"
+          className="flex flex-col gap-4 mb-12 bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-2xl"
         >
           <input
             name="name"
             placeholder="Item Name (e.g. Spear MCX)"
-            className="bg-zinc-800 p-2 rounded border border-zinc-700 outline-none focus:border-orange-500 transition"
+            className="w-full bg-zinc-800 p-3 rounded border border-zinc-700 outline-none focus:border-orange-500 text-zinc-200 transition"
             required
           />
-          <div className="flex gap-4">
-            <input
-              name="price"
-              type="number"
-              placeholder="Price ($)"
-              className="sm:w-0.5 bg-zinc-800 p-2 rounded border border-zinc-700 outline-none focus:border-orange-500 flex-1"
-              required
-            />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="relative">
+              <input
+                name="price"
+                type="number"
+                placeholder="Price ($)"
+                className="w-full bg-zinc-800 p-3 rounded border border-zinc-700 outline-none focus:border-orange-500 text-zinc-200 transition appearance-none"
+                required
+              />
+              <span className="absolute right-3 top-3 text-zinc-500">$</span>
+            </div>
+
             <select
               name="category"
-              className="w-full bg-zinc-800 p-2 rounded border border-zinc-700 outline-none text-zinc-400 focus:border-orange-500 transition-all box-border"
+              className="w-full bg-zinc-800 p-3 rounded border border-zinc-700 outline-none text-zinc-300 focus:border-orange-500 transition cursor-pointer appearance-none"
             >
               <option value="Firearms">Firearms</option>
               <option value="Gear">Gear</option>
               <option value="Tech">Tech</option>
             </select>
           </div>
+
           <button
             type="submit"
-            className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 rounded transition uppercase tracking-wider"
+            className="w-full bg-orange-600 hover:bg-orange-700 text-white font-black py-3 rounded-md transition-all active:scale-[0.98] uppercase tracking-widest shadow-lg shadow-orange-900/20"
           >
             Add to Arsenal
           </button>
