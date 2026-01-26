@@ -15,6 +15,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
+      {/* Header */}
       <div className="max-w-2xl mx-auto">
         <div className="flex justify-between items-center mb-8 border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-4">
@@ -50,6 +51,7 @@ export default async function Home() {
           </form>
         </div>
 
+        {/* Main */}
         <form
           action={addGear}
           className="flex flex-col gap-4 mb-12 bg-zinc-900 p-6 rounded-lg border border-zinc-800 shadow-xl"
@@ -65,12 +67,12 @@ export default async function Home() {
               name="price"
               type="number"
               placeholder="Price ($)"
-              className="bg-zinc-800 p-2 rounded border border-zinc-700 outline-none focus:border-orange-500 flex-1"
+              className="sm:w-0.5 bg-zinc-800 p-2 rounded border border-zinc-700 outline-none focus:border-orange-500 flex-1"
               required
             />
             <select
               name="category"
-              className="bg-zinc-800 p-2 rounded border border-zinc-700 outline-none text-zinc-400"
+              className="w-full bg-zinc-800 p-2 rounded border border-zinc-700 outline-none text-zinc-400 focus:border-orange-500 transition-all box-border"
             >
               <option value="Firearms">Firearms</option>
               <option value="Gear">Gear</option>

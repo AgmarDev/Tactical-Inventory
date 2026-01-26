@@ -1,18 +1,28 @@
-import { auth } from "@/auth";
+import authConfig from "./auth.config";
+import NextAuth from "next-auth";
+import { NextResponse } from "next/server";
+
+const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
   const isLoggedIn = !!req.auth;
-  const { pathname } = req.nextUrl;
+  const { nextUrl } = req;
 
-  if (pathname.startsWith("/api/auth") || pathname.startsWith("/login")) {
-    return;
+  const isAuthRoute =
+    nextUrl.pathname.startsWith("/api/auth") ||
+    nextUrl.pathname.startsWith("/login");
+
+  if (isAuthRoute) {
+    return NextResponse.next();
   }
 
   if (!isLoggedIn) {
-    return Response.redirect(new URL("/login", req.nextUrl));
+    return NextResponse.redirect(new URL("/login", nextUrl));
   }
+
+  return NextResponse.next();
 });
 
 export const config = {
-  matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };
