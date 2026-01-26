@@ -15,7 +15,7 @@
 
 | Interface | Lighthouse Audit |
 |---|---|
-| ![Main Screen](https://github.com/user-attachments/assets/e0bee3a9-c0bf-4645-b5f6-d240e45bae88) | ![Lighthouse]((https://github.com/user-attachments/assets/a89ddb77-223d-487c-be31-75aabdee0269)) |
+| ![Main Screen](https://github.com/user-attachments/assets/e0bee3a9-c0bf-4645-b5f6-d240e45bae88) | ![Lighthouse](https://github.com/user-attachments/assets/a89ddb77-223d-487c-be31-75aabdee0269) |
 
 ### Key Highlights:
 * **SEO 100/100**: Perfect indexing and metadata structure.
