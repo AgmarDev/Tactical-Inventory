@@ -11,6 +11,18 @@
 * **Validation:** Zod — strict data schema validation
 * **Styling:** Tailwind CSS (Dark Tactical UI)
 
+## 🚀 Preview & Performance
+
+| Interface | Lighthouse Audit |
+|---|---|
+| ![Main Screen](https://github.com/user-attachments/assets/e0bee3a9-c0bf-4645-b5f6-d240e45bae88) | ![Lighthouse]((https://github.com/user-attachments/assets/a89ddb77-223d-487c-be31-75aabdee0269)) |
+
+### Key Highlights:
+* **SEO 100/100**: Perfect indexing and metadata structure.
+* **Modern UI**: Dark-themed military aesthetic using Tailwind CSS.
+* **Accessibility**: High standard of web accessibility (93+ score).
+
+
 ## 🔑 Key Features
 * **Full-stack Architecture:** Leverages Server Components to minimize client-side bundle size and Server Actions for seamless database interactions without a separate API layer.
 * **Efficient Data Management:** Real-time data updates using Next.js `revalidatePath` after mutations.
