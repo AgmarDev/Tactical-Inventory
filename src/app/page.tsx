@@ -27,11 +27,12 @@ export default async function Home() {
                 className="w-10 h-10 rounded-full border border-orange-600 shadow-[0_0_10px_rgba(234,88,12,0.3)]"
               />
             )}
+
             <div>
-              <h1 className="text-xl font-black uppercase italic leading-none">
+              <h1 className="text-xl font-black uppercase  italic leading-none">
                 Tactical <span className="text-orange-600">Inventory</span>
               </h1>
-              <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-tighter">
+              <p className="text-[10px] font-mono text-zinc-500  uppercase tracking-tighter">
                 Status: Active / Operator: {session?.user?.name}
               </p>
             </div>
