@@ -13,7 +13,6 @@ export default async function Home() {
     where: { userId: session.user?.id },
     orderBy: { createdAt: "desc" },
   });
-
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
       {/* Header */}
