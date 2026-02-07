@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { auth, signOut } from "@/auth";
 import { addGear, deleteGear } from "./actions";
 import { redirect } from "next/navigation";
-import TotalCount from "@/component/total-count";
+import GearList from "@/component/GearList";
 
 export default async function Home() {
   const session = await auth();
@@ -102,37 +102,7 @@ export default async function Home() {
             </p>
           )}
 
-          {gear.map((item) => (
-            <div
-              key={item.id}
-              className="bg-zinc-900 p-4 rounded border border-zinc-800 flex justify-between items-center hover:border-zinc-600 transition"
-            >
-              <div>
-                <p className="font-bold text-lg leading-tight">{item.name}</p>
-                <p className="text-zinc-500 text-xs uppercase tracking-widest">
-                  {item.category}
-                </p>
-              </div>
-              <div className="flex items-center gap-6">
-                <p className="text-orange-500 font-mono text-xl font-bold">
-                  ${item.price}
-                </p>
-                <form
-                  action={async () => {
-                    "use server";
-                    await deleteGear(item.id);
-                  }}
-                >
-                  <button
-                    type="submit"
-                    className="text-zinc-500 hover:text-red-500 transition px-2 font-bold"
-                  >
-                    ✕
-                  </button>
-                </form>
-              </div>
-            </div>
-          ))}
+          <GearList initialItems={gear} />
         </div>
       </div>
     </main>
